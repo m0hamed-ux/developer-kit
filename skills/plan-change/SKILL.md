@@ -1,34 +1,42 @@
 ---
 name: plan-change
-description: Build and review an acceptance test plan with the developer for a feature or bug fix. Use for acceptance criteria, scenario checklists, edge-case review, and choosing the first TDD scenario. Hand approved scenarios to collaborative-tdd for implementation.
+description: Create and review a feature-named acceptance plan file with numbered criteria and scenario checklists. Use when planning a feature or fix, reviewing edge cases, or choosing the first TDD scenario.
 ---
 
 # Plan a change
 
-Work with the developer to decide what the software should do and how to tell that it does. Read existing code, callers, tests, and project guidance as needed. Keep executable tests and production edits out of this planning phase.
+Work with the developer to decide what the software should do and how to tell that it does. Read existing code, callers, tests, and project guidance as needed. The feature plan is the only file this skill edits. Read existing tests for evidence and leave running or editing tests to the implementation phase.
+
+Use the shared [implementation standards](../collaborative-tdd/references/implementation-standards.md) when proposing where the change belongs in the project.
 
 ## Workflow
 
-1. **Understand the request.** Restate the desired outcome and the proposed mechanism separately. Check the relevant evidence. Challenge an assumption when a counterexample, existing contract, or simpler approach changes the choice. If the expected outcome is unclear, explain the consequence and ask the developer to decide it. Describe the proposed scope and surface dependencies or constraints that could change it.
-2. **Agree on acceptance criteria.** Draft observable criteria with the developer. Use concrete inputs, states, and outcomes. Record each material choice and its reason. Treat a candidate expected result as an open question until the developer confirms it. An earlier explicit decision still applies when the evidence and scope match.
+1. **Understand the request and create the plan file.** Restate the outcome and proposed mechanism separately. Inspect the relevant project structure, callers, tests, and conventions. Challenge any assumption that changes a meaningful choice. Create a Markdown plan named for the current feature or fix in the target repository. Use its established feature-plan directory, or default to `plans/<feature-name>.md` with a kebab-case feature name. Update that file if it already exists for this feature. Save the draft before asking for decisions and link to the file in the response.
+2. **Agree on acceptance criteria.** Number them `AC1`, `AC2`, and so on, with a checkbox for each. Start new criteria and scenarios unchecked. Use concrete inputs, states, and observable outcomes. Record material decisions and unresolved questions in the file. Preserve existing IDs when revising the plan and give new criteria the next unused number. Treat a candidate outcome as an open question until the developer confirms it.
 3. **Build the checklist.** Give each criterion one or more named acceptance tests. Keep the criterion, test name, and scenario on distinct lines, even when a criterion has just one test and scenario. Give each scenario a checkbox, starting state, action, and expected result. Include relevant existing behavior that the change must preserve. Name the tests by behavior and leave technical design open where the scenario can express the outcome without it.
 4. **Review the completed plan.** Compare the full checklist against the request, existing behavior, and relevant boundaries. Look for a missing ordinary case, an ambiguous outcome, a failure or boundary case, and a plausible regression where each could matter. If you find a gap, show the affected criterion, a concrete example, and the consequence. Ask the developer to add the case, revise the criterion, or defer it explicitly. Update and recheck the affected criteria. In the handoff, state what the review found and how each gap was resolved or deferred. Wait for those decisions before recommending a start.
-5. **Recommend a starting point.** After the review is clear, recommend one scenario or a small group with a shared behavior. Say what it will prove or teach and why it comes first. Name and order the scenarios in a group. Ask the developer to approve the checklist and select the starting point. Stop at planning and make the approved handoff available to `collaborative-tdd` when the developer asks to begin.
+5. **Recommend a starting point.** After the review is clear, recommend one scenario or a small group with a shared behavior. Explain why it comes first and give the order for a group. Record the proposed scope and where production code and tests belong, following the repository's architecture. Save the selected starting point and approvals when given. Hand the same file to `collaborative-tdd` when the developer asks to begin.
+
+End each reply with the decision you need the developer to make or one concrete suggested next step. Put the plan link and findings before that final line.
 
 ## Plan format
 
-Use a compact checklist in the conversation or the project's existing planning artifact. Capture only decisions relevant to this change.
+Use a compact checklist in the feature plan file. Keep it current as the developer resolves choices.
 
 ```markdown
-Goal and scope
+# Feature name
 
-- Criterion — observable outcome
+## Goal and scope
+
+## Acceptance criteria
+
+- [ ] **AC1. Observable outcome**
   - Acceptance test — behavior it verifies
     - [ ] Scenario — starting state, action, expected result
 
-Reviewed decisions, deferred cases, and external contracts
+## Decisions and open questions
 
-Recommended starting scenario or ordered group and reason
+## Selected scope and starting scenario
 
-Developer approval and selected starting point, once given
+Record the recommendation, selection, and developer approval as they happen.
 ```
