@@ -33,3 +33,5 @@ $developer-kit:plan-change Help me plan how to retry failed invoice imports.
 ```
 
 The agent creates a feature-named Markdown file in your project's planning directory, or under `plans/` by default. Once you've approved the plan and selected a scenario, invoke `$developer-kit:collaborative-tdd` and point it at that file. It records test evidence, checks off verified criteria, and adds any newly discovered cases for your review. Human acceptance is recorded separately from passing tests.
+
+The first new production boundary requires approval of a sequence or class diagram before the agent commits to it. Green approval requires an observed failure of the agreed behavior. A missing class or module leaves the test in setup.
