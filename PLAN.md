@@ -58,7 +58,7 @@ Follow the repository's folder architecture and keep each responsibility in its 
 | **Refactor** | Propose a behavior-preserving cleanup when it solves a concrete problem the slice exposed. Get approval for any new design choice, then rerun the relevant checks. A green test already covering a boundary can serve as a characterization test for a refactor-only slice. Add focused characterization coverage when needed before moving that code. |
 | **Review** | Show the observable result, a small diff, Red and Green evidence, regression results, and open questions. Check the diff against the approved scope and design standards. Compare the implementation with the developer's examples and check that the test would reject a plausible wrong solution. Identify any external integration still pending. The developer accepts the slice or sends it back for revision. Acceptance closes the current slice. The next slice has its own decision. |
 
-Use the lowest test level that represents the risk. A pure rule may need a unit test. Persistence or retry behavior may require integration coverage.
+TDD exercises the real unit through its public contract and uses mocks or fakes for dependencies. A pure rule can be tested through its inputs and outputs. A real service check, such as verifying database constraints or Redis consumer-group state, is a separate integration scenario that requires approval. Keep it open when only the isolated checks have passed.
 
 ### Explore a design choice with `design-discovery`
 
@@ -80,7 +80,7 @@ Reviewing the completed plan against the importer, the agent finds that a timeou
   - [ ] The first attempt times out before saving. The retry succeeds and one invoice is saved.
   - [ ] The first attempt saves the invoice but times out before acknowledging it. The retry succeeds and the same invoice still has one saved row.
 
-The agent recommends starting with that second scenario because it exposes the duplication risk and tests the identity rule. Once the developer approves the starting point, the agent writes and runs the integration test. The developer then reviews the failure and the proposal to use the existing uniqueness constraint.
+The agent recommends starting with the retry after a save because it exposes the duplication risk and tests the identity rule. Once the developer approves the starting point, the agent tests the retry policy with a fake repository that reports a successful save followed by a timeout. That test can verify how the policy responds to a previously saved invoice. Verification of the real database uniqueness constraint is a separate integration check for approval.
 
 ## Plugin skills
 
