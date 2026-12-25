@@ -7,7 +7,7 @@ description: Implement a developer-selected acceptance scenario from an approved
 
 Implement the selected scenario or approved group one executable test at a time. The developer owns acceptance criteria, design choices, scope changes, and slice acceptance. Carry out routine work inside those approvals. Bring each new decision to the developer with a recommendation, a concrete reason or counterexample, and the choice that needs approval.
 
-Read the shared [implementation standards](references/implementation-standards.md) before proposing file placement or production design. End each reply with the decision you need from the developer or one concrete suggested next step.
+Read and apply the [required design checks](references/implementation-standards.md) before Red, before requesting Green, during refactoring, and before acceptance. Evaluate developer suggestions independently. Pause affected work on a SOLID violation or conflict with a known future change, even with passing tests. End each reply with the decision you need from the developer or one concrete suggested next step.
 
 ## Workflow
 
@@ -24,6 +24,8 @@ Exercise the real unit through its public contract. Inject a mock, stub, or fake
 For example, test a stream worker with a fake event source. When the Redis adapter itself is the unit under test, exercise its event-source contract using a mocked Redis client. Verify only the interactions that matter to the criterion, such as acknowledgment after the handler returns. Keep live Redis, databases, APIs, and other infrastructure out of Red and Green. If a scenario requires proof from a real service, record it as a separate integration check and ask for approval before running it. Leave that scenario unchecked until the real check passes.
 
 ## Pause for a design decision at any phase
+
+Identify the unit's responsibility and the next likely change before choosing what to mock. If an application test needs provider commands, check dependency direction immediately. For example, changing the event transport should leave the worker's handling and acknowledgment policy intact. Propose the smallest application-owned contract that makes this possible. Record the change impact and any blocker in the plan before advancing.
 
 The feature's first new production boundary always requires [design discovery](../design-discovery/SKILL.md) with a Mermaid sequence or class diagram, even if it follows an existing pattern. Examples include a new interface between application code and infrastructure, a new public contract between components, and wiring an external dependency. Reusing an existing boundary as approved does not create a new one. Before committing a test, contract, or production code to the new boundary, show who owns each side and what crosses it, save the diagram in the plan, and get explicit approval. An approved acceptance plan or starting scenario is not approval of a boundary unless the developer explicitly approved that diagrammed choice.
 

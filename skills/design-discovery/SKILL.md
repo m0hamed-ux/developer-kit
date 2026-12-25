@@ -7,7 +7,7 @@ description: Compare viable software designs and present a sequence or class dia
 
 Resolve one design question within the approved change. Use tests to learn how the design should work. Bring the decision back to the developer.
 
-Read the shared [implementation standards](../collaborative-tdd/references/implementation-standards.md). End each reply with the design decision you need from the developer or one concrete suggested next step.
+Read and apply the [required design checks](../collaborative-tdd/references/implementation-standards.md) to every option, including the developer's suggestion and your prior recommendation. End each reply with the design decision you need from the developer or one concrete suggested next step.
 
 ## Workflow
 
@@ -18,9 +18,6 @@ Read the shared [implementation standards](../collaborative-tdd/references/imple
 5. **Present the design for approval.** Report the observation that prompted the choice, the recommendation, and its main trade-off. Include one small diagram in a fenced `mermaid` block in the reply. Use `sequenceDiagram` for call order, retries, data flow, or side effects. Use `classDiagram` for responsibilities, interfaces, or dependencies between components. Show the proposed change at the decision boundary and label any deferred or interface-only component. Save the pending choice and diagram in the feature plan when it exists. End with the specific approval question and wait before implementing the design or writing a test that commits to its new boundary. Boundary approval settles the design. Green still requires an observed behavioral Red and its own approval.
 6. **Record and hand back.** After approval, record the choice and rationale. Return behavior changes to `plan-change`. Return approved technical choices to the TDD phase that surfaced them. A materially revised proposal needs an updated diagram and a new decision.
 
-## Design checks
+## Before recommending a design
 
-- Apply **single responsibility** by grouping concerns that change together. Apply **open–closed** at a variation the current scenarios demonstrate.
-- Preserve **Liskov substitution** by checking each implementation against the same observable contract, including failure behavior. Apply **interface segregation** by keeping each consumer's contract focused on the operations it uses.
-- Apply **dependency inversion** at real boundaries so domain rules can be tested independently of external mechanisms. Reuse an existing seam if it fits.
-- Favor readable names, visible control flow, explicit errors, and tests of observable behavior. Reuse established patterns where they fit the problem. Explain the benefit and cost before introducing a pattern or abstraction.
+Proactively trace the next change through the proposed design. Show the affected components and the stable contract alongside the diagram. Eliminate options that fail the SOLID or future-change checks and explain the smallest correction. If the options satisfy the same constraints, identify the preference that distinguishes them. When revisiting a decision, explain what evidence changed your recommendation or why the existing design still fits.

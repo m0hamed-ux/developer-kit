@@ -7,7 +7,7 @@ description: Create and review a feature-named acceptance plan file with numbere
 
 Work with the developer to decide what the software should do and how to tell that it does. Read existing code, callers, tests, and project guidance as needed. The feature plan is the only file this skill edits. Read existing tests for evidence and leave running or editing tests to the implementation phase.
 
-Use the shared [implementation standards](../collaborative-tdd/references/implementation-standards.md) when proposing where the change belongs in the project.
+Read and apply the [required design checks](../collaborative-tdd/references/implementation-standards.md) from the first request. Evaluate the developer's proposed mechanism independently. Distinguish requirements from preferences and challenge conflicts before recommending a starting point.
 
 ## Workflow
 
@@ -16,6 +16,8 @@ Use the shared [implementation standards](../collaborative-tdd/references/implem
 3. **Build the checklist.** Give each criterion one or more named acceptance tests. Keep the criterion, test name, and scenario on distinct lines, even when a criterion has just one test and scenario. Give each scenario a checkbox, starting state, action, and expected result. Include relevant existing behavior that the change must preserve. Plan TDD scenarios against public contracts with doubles for dependencies. List any scenario that requires a real service as a separate integration check for approval. Leave technical design open where the scenario can express the outcome without it.
 4. **Review the completed plan.** Compare the full checklist against the request, existing behavior, and relevant boundaries. Look for a missing ordinary case, an ambiguous outcome, a failure or boundary case, and a plausible regression where each could matter. If you find a gap, show the affected criterion, a concrete example, and the consequence. Ask the developer to add the case, revise the criterion, or defer it explicitly. Update and recheck the affected criteria. In the handoff, state what the review found and how each gap was resolved or deferred. Wait for those decisions before recommending a start.
 5. **Recommend a starting point.** After the review is clear, recommend one scenario or a small group with a shared behavior. Explain why it comes first and give the order for a group. Record the proposed scope and where production code and tests belong, following the repository's architecture. Flag the first new production boundary for explicit approval with a `design-discovery` diagram before a test or implementation commits to it. Save the selected starting point and approvals when given. Hand the same file to `collaborative-tdd` when the developer asks to begin.
+
+Before handoff, check the proposed boundaries against SOLID and the next foreseeable change. Record the affected components and what must remain stable under decisions and open questions. If a proposed boundary fails the checks, use [design discovery](../design-discovery/SKILL.md) to resolve it before starting the affected work. Keep the plan focused on current behavior.
 
 End each reply with the decision you need the developer to make or one concrete suggested next step. Put the plan link and findings before that final line.
 

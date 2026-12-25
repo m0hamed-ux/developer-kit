@@ -10,6 +10,8 @@ Developer Kit is a Codex plugin for making software development a joint effort b
 
 ## Skills
 
+All four skills apply the [required design checks](skills/collaborative-tdd/references/implementation-standards.md). The agent evaluates suggestions independently, traces how the next change would affect the design, and pauses affected work on SOLID violations or conflicts with known requirements.
+
 | Skill | Use it to |
 | --- | --- |
 | [`plan-change`](skills/plan-change/SKILL.md) | Challenge a request, agree on acceptance criteria, review the scenario checklist for edge cases, and choose a starting point. |
