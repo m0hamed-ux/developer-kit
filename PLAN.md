@@ -1,0 +1,98 @@
+# Developer Kit workflow proposal
+
+Developer Kit should help a developer and an agent decide what software should do, then discover the design by building it one tested behavior at a time. The agent examines the request, challenges assumptions with concrete examples, and recommends a path. The developer reviews every decision and approves the result of each slice. The agent does the implementation and brings back evidence the developer can inspect.
+
+## The balance to start with
+
+Start with `plan-change` to build an acceptance test plan with the developer. Review the completed checklist for gaps and edge cases, then recommend where to start. Once the developer approves the plan and selects a starting point, `collaborative-tdd` takes over. Keep **Red → Green → Refactor** as the implementation loop and review each meaningful slice. Use plain-language scenarios to plan the work and write one executable test at a time. Start with an observable interface and let the tests expose where the design needs to change.
+
+| Evidence | Implication for Developer Kit |
+| --- | --- |
+| Kent Beck starts TDD with a list of scenarios and implements one runnable test at a time. Writing the test starts to reveal what the interface should look like. Freeman and Pryce describe driving work from the outside in, including a thin working path through the system. [Canon TDD](https://newsletter.kentbeck.com/p/canon-tdd), [Growing Object-Oriented Software, Guided by Tests](https://www.pearson.com/en-us/subject-catalog/p/growing-object-oriented-software-guided-by-tests/P200000009298) | Keep a short list of examples and pick the next test for what it can teach. For work that spans layers, start with a small observable slice through the relevant boundary. |
+| A 27-study meta-analysis found a small average benefit to external quality and little overall productivity effect. Tosun and colleagues found productivity varied with task complexity in an industrial experiment. Fucci and colleagues found that smaller, steadier steps were associated with better outcomes in their analysis of work by 39 professionals. [Rafique and Mišić](https://doi.org/10.1109/TSE.2012.28), [Tosun et al.](https://bura.brunel.ac.uk/handle/2438/14696), [Fucci et al.](https://arxiv.org/abs/1611.05994) | Preserve small, repeatable cycles. Use test-first for the feedback and review it creates, and measure the time it costs or saves in this workflow. |
+| Matt Wynne's Example Mapping uses rules, examples, and open questions to reach a shared understanding of a story. An example with an unsettled outcome is still a question. [Introducing Example Mapping](https://cucumber.io/blog/bdd/example-mapping-introduction/) | Keep discovery lightweight. Turn agreed examples into candidate tests and bring unsettled outcomes to the developer. |
+| In TDD-Bench Verified, generating regression tests from real issues remained difficult for the evaluated models. TDFlow resolved more benchmark issues when given human-written tests than when generating its own. The human-written tests included ones ordinarily hidden in the benchmark. Yu and colleagues also found improvements with test-first prompting and iterative test refinement on their code-generation benchmarks. [TDD-Bench Verified](https://arxiv.org/abs/2412.02883), [TDFlow](https://arxiv.org/abs/2510.23761), [TDD-Agent](https://aclanthology.org/2026.emnlp-main.1845/) | Let the agent draft and revise tests. Give the human control of the expected result and reopen the review if a test changes the approved behavior. Check the assertions even after the suite passes. |
+| Sharma and colleagues observed models adjusting answers to match users' stated views in text tasks. Buçinca and colleagues found that interventions requiring active judgment reduced some forms of overreliance in a decision task, with a usability cost. Google's code-review case study describes small diffs and quick review iterations. [Sycophancy study](https://proceedings.iclr.cc/paper_files/paper/2024/hash/0105f7972202c1d4fb817da9f21a9663-Abstract-Conference.html), [To Trust or to Think](https://arxiv.org/abs/2102.09692), [Google code-review study](https://research.google/pubs/modern-code-review-a-case-study-at-google/) | Require the agent to show the strongest relevant counterexample and give the developer a concrete choice. Keep each review short and grounded in an example, assertion, or diff. |
+
+The proposed review cadence is a product hypothesis. These sources support pieces of it. The pilot should establish whether the pieces work together in actual developer–agent sessions.
+
+## What the developer reviews
+
+A decision is a choice among viable alternatives that changes the agreed outcome, scope, test evidence, or design. That includes expected behavior, what the next test will prove, the interface it exercises, and implementation or refactoring choices that affect contracts, dependencies, data, or maintainability. Existing repo conventions and explicit approvals resolve routine details in advance. When a new choice remains, surface it before acting. A short group of related choices can be approved in one message if each choice is visible. Approval applies to the choices named in the message and the scope they describe.
+
+For each decision, show the recommendation, the strongest relevant counterexample or trade-off, and the evidence or uncertainty behind it. Ask the developer to approve, revise, or defer the choice. A clear request can get a short review grounded in an existing rule or test. An ambiguous request deserves a concrete question about an outcome. Record the agreed choice and its reason alongside the example. New evidence can reopen an approval whenever it materially changes the choice the developer made.
+
+The agent should be willing to say that the requested solution conflicts with an existing contract, that an example exposes a missing product rule, or that a simpler design meets the same goal. The developer can settle a real trade-off after seeing that evidence. When intent is clear and the evidence agrees, the agent can say so plainly and proceed once the decision has been reviewed.
+
+## Development scope and design standards
+
+Work on the developer's selected scenario or group. Tie each production edit, test, and refactor to the current slice. Read neighboring code when it helps establish context. Bring adjacent fixes, broader cleanup, or missing prerequisites to the developer before expanding the slice. Record deferred work in the acceptance plan so it can be selected later.
+
+When a design needs an external interface or a dependency outside the approved slice, explain which scenario needs it, what contract is required, and what adopting it would change. The developer can approve the integration as a scope change, approve only the interface needed by the current slice, or defer the work. For an interface-only decision, define the smallest contract the current consumer needs. Keep the production implementation and wiring pending. Tests may use a test double to verify the current slice's interaction with the contract. Keep any scenario that requires the real integration open until it is verified. Existing interfaces and dependencies can be reused within the approved scope.
+
+Apply SOLID when evaluating the design and reviewing the diff.
+
+- **Single responsibility.** Keep responsibilities that change together cohesive and give unrelated concerns their own place.
+- **Open–closed.** Build extension points around variation the approved scenarios demonstrate. Keep stable behavior intact when adding a supported variant.
+- **Liskov substitution.** Make implementations honor the same observable contract, including failures and guarantees callers rely on.
+- **Interface segregation.** Give each consumer a focused contract containing the operations it uses.
+- **Dependency inversion.** Keep business rules independent of an external implementation when the slice requires a boundary between them.
+
+Follow clean-code and repository conventions for names, control flow, error handling, and focused tests. Reuse a pattern the repository already applies to the same problem. If proposing a new pattern, name the concrete problem it solves, explain its trade-offs, and bring the choice to the developer. Use the simplest design that satisfies the approved behavior and keeps the code readable.
+
+## Workflow
+
+### Build and review the acceptance plan with `plan-change`
+
+1. **Agree on the acceptance criteria.** Read the relevant callers, tests, and project conventions. Restate the outcome separately from the requested mechanism. Help the developer turn the request into observable criteria and challenge each ambiguous or conflicting rule with a concrete example. The developer decides the expected behavior.
+2. **Build the checklist together.** Under each criterion, list every planned acceptance test by the behavior it verifies. Under each test, add a checkbox for each scenario with the relevant starting state, action, and expected result. Put unresolved outcomes in the plan as questions for the developer. Keep this checklist visible as the work progresses and link verified scenarios to their test results when the developer accepts the slice.
+3. **Review the completed plan before writing any test.** Read the checklist against the request, existing behavior, and relevant boundaries. Look for missing scenarios, conflicting expectations, and regressions. If an edge case matters, show the developer the scenario, the criterion it affects, and the consequence. Ask whether to add it, revise a criterion, or explicitly defer it. Update the checklist and review the affected criteria again before moving on.
+4. **Recommend where to start.** Once the plan review is clear, suggest one scenario or a small group with a shared behavior. Explain what that choice tests or teaches and why it comes first. State the proposed scope and flag any external contract the slice may need. If recommending a group, name the first scenario and give the order for the rest. Wait for the developer to select or approve the starting point before writing executable tests.
+
+### Run the selected tests with `collaborative-tdd`
+
+| Stage | Agent work and human review |
+| --- | --- |
+| **Red** | Write and run one test at the smallest boundary that can prove the agreed behavior. Show the assertion, command, and failure that identifies the missing or wrong behavior. A passing test may indicate existing support or a weak assertion. A broken runner or unrelated failure calls for diagnosis. A missing test seam can be proposed as separate enablement work, then the test must still demonstrate Red. The developer reviews what the test proves and the proposed implementation before any production code for the behavior changes. |
+| **Green** | Make the smallest approved production change. Run the same test and the relevant existing checks. Stop and reopen the decision if the smallest working change exposes a new trade-off. If the approved expectation changes, establish a fresh Red on the pre-change code in an isolated state and get the revised test reviewed before continuing. |
+| **Refactor** | Propose a behavior-preserving cleanup when it solves a concrete problem the slice exposed. Get approval for any new design choice, then rerun the relevant checks. A green test already covering a boundary can serve as a characterization test for a refactor-only slice. Add focused characterization coverage when needed before moving that code. |
+| **Review** | Show the observable result, a small diff, Red and Green evidence, regression results, and open questions. Check the diff against the approved scope and design standards. Compare the implementation with the developer's examples and check that the test would reject a plausible wrong solution. Identify any external integration still pending. The developer accepts the slice or sends it back for revision. Acceptance closes the current slice. The next slice has its own decision. |
+
+Use the lowest test level that represents the risk. A pure rule may need a unit test. Persistence or retry behavior may require integration coverage.
+
+### Explore a design choice with `design-discovery`
+
+Use this skill when a real design choice surfaces while planning a scenario, writing its test, or reviewing the implementation. Start from the agreed behavior and show the choice the team still needs to make, such as which interface a caller should use or where a rule should be enforced. Compare viable options against the agreed scope and design standards. Flag any option that needs a new external interface or dependency. Suggest the smallest test that would distinguish the options. The developer reviews the options and approves the experiment if one is needed.
+
+During planning, compare options using existing evidence. Once the developer has selected an acceptance scenario, use it as the basis for a focused test when it can answer the question. An unresolved feasibility or usability question may call for a timeboxed spike or prototype with one question and an observable result. Keep exploratory code separate. Report what the evidence ruled in or out, recommend a design, and wait for the developer's decision. If the decision changes an acceptance criterion, reopen it in `plan-change`. Otherwise, continue the selected TDD cycle with the approved design.
+
+### Example
+
+The request is “retry failed invoice imports.” After discussing what should be retried, the developer and agent agree on a criterion. A transient failure may be retried, and a successful import leaves one saved invoice. The agent drafts a scenario where the first attempt times out before saving.
+
+Reviewing the completed plan against the importer, the agent finds that a timeout can also happen after a successful save. It explains the duplicate-invoice risk and asks which field identifies the same invoice. The developer confirms the identity rule and approves the additional scenario. The revised checklist entry reads as follows.
+
+- **Acceptance test — Retrying an invoice import leaves exactly one invoice**
+  - [ ] The first attempt times out before saving. The retry succeeds and one invoice is saved.
+  - [ ] The first attempt saves the invoice but times out before acknowledging it. The retry succeeds and the same invoice still has one saved row.
+
+The agent recommends starting with that second scenario because it exposes the duplication risk and tests the identity rule. Once the developer approves the starting point, the agent writes and runs the integration test. The developer then reviews the failure and the proposal to use the existing uniqueness constraint.
+
+## Plugin skills
+
+| Skill | Responsibility |
+| --- | --- |
+| `plan-change` | The entry point for planning a feature or fix. Challenges the request, agrees on acceptance criteria, builds and reviews the scenario checklist, and recommends where to start. Delivers a plan the developer can approve and use on its own. |
+| `design-discovery` | A standalone skill for a specific design choice. Uses a focused test or approved spike to compare interfaces or implementation options and brings the evidence and recommendation to the developer for a decision. |
+| `collaborative-tdd` | Takes the approved acceptance plan and the developer's selected scenario or group. Runs Red, Green, Refactor, and slice review. If the selected scenario exposes an unsettled requirement, return to the acceptance plan for a decision before continuing. |
+| `review-tdd` | A read-only review of a test or completed slice. Compare the expected behavior to the assertions and diffs, check the observed test runs, and surface a plausible wrong implementation the test would allow. |
+
+Use the visible acceptance plan as the handoff between skills. It carries the approved criteria, scenario checklist, decisions from the edge-case review, and the developer's selected starting point. Record the current slice's scope and any approved external contracts or deferred integrations alongside the checklist. If the plan or selection still needs approval, `collaborative-tdd` directs the developer to `plan-change`. Record verified test runs and pending reviews as the work proceeds. Evaluate whether resuming a real task calls for writing that record to the repo. The first release can use repository-native test commands and skill instructions. The approval points are an agent behavior to evaluate, since the skill itself cannot enforce them at the filesystem boundary.
+
+## Pilot and first release
+
+1. Use `plan-change` to plan a bug fix that can be reproduced with one test. Check that the developer can review the plan and select a scenario. Then verify that `collaborative-tdd` picks up the approved scenario from that plan before writing the first executable test.
+2. Pilot `design-discovery` on a change with a genuine design choice, such as where to enforce a rule across a persistence boundary. Check that a focused test or spike provides evidence for the developer's choice and that the approved design carries into the TDD cycle. Include a slice that would benefit from an external service and approve only its interface. Check that the diff stays inside the slice and the real integration stays open. Also try an ambiguous feature, a first test that already passes, a broken test setup, and a resumed session with an approval pending. Seed an edge case missing from the initial checklist and check that plan review surfaces it before any test is written.
+3. Check the transcripts, diffs, and test output. A pilot passes when each planned scenario traces back to an acceptance criterion, newly found edge cases reach the developer before testing, every material decision is traceable to explicit approval, and each behavior change has observed Red and Green evidence and human acceptance. Check that a broken test runner is treated as a blocker. Track human review time, repeated prompts about the same decision, and corrections that avoided rework. Compare against ordinary collaborative TDD on similarly sized tasks to inform iteration.
+
+The first product decision is whether the proposed review boundary captures what we mean by “every decision.” The pilot gives us a place to tighten the boundary or shorten the review prompts as we learn where the agent tends to assume too much.

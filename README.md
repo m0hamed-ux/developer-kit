@@ -1,0 +1,35 @@
+# Developer Kit
+
+Developer Kit is a Codex plugin for making software development a joint effort between developers and coding agents. The goal is to give both sides a shared view of what they're building, why decisions were made, and how to verify the result.
+
+## Project layout
+
+- [Plugin manifest](.codex-plugin/plugin.json) defines the plugin and points Codex to its skills.
+- [Local marketplace](.agents/plugins/marketplace.json) lets Codex discover and install the development copy.
+- [Workflow proposal](PLAN.md) records the design decisions and pilot scenarios.
+
+## Skills
+
+| Skill | Use it to |
+| --- | --- |
+| [`plan-change`](skills/plan-change/SKILL.md) | Challenge a request, agree on acceptance criteria, review the scenario checklist for edge cases, and choose a starting point. |
+| [`design-discovery`](skills/design-discovery/SKILL.md) | Compare designs with a focused test or spike and bring the decision to the developer. |
+| [`collaborative-tdd`](skills/collaborative-tdd/SKILL.md) | Implement a selected scenario from the approved plan through Red, Green, Refactor, and human review. |
+| [`review-tdd`](skills/review-tdd/SKILL.md) | Review a test or slice against its acceptance criteria, observed test runs, and approved scope. |
+
+## Local installation
+
+Run these commands from this directory to install the development copy in Codex.
+
+```sh
+codex plugin marketplace add .
+codex plugin add developer-kit@developer-kit-dev
+```
+
+In a new Codex chat, start with a planning request.
+
+```text
+$developer-kit:plan-change Help me plan how to retry failed invoice imports.
+```
+
+Once you've approved the plan and selected a scenario, invoke `$developer-kit:collaborative-tdd` in the same conversation to begin the selected work.

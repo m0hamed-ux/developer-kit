@@ -1,0 +1,11 @@
+{
+  "name": "developer-kit",
+  "version": "0.1.0",
+  "description": "A toolkit for developers and coding agents to build software together.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Developer Kit",
+    "shortDescription": "Work with a coding agent on software projects.",
+    "category": "Productivity"
+  }
+}
