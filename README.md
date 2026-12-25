@@ -10,7 +10,7 @@ Developer Kit is a Codex plugin for making software development a joint effort b
 
 ## Skills
 
-All four skills apply the [required design checks](skills/collaborative-tdd/references/implementation-standards.md). The agent evaluates suggestions independently, traces how the next change would affect the design, and pauses affected work on SOLID violations or conflicts with known requirements.
+The skills share [required design checks](skills/collaborative-tdd/references/implementation-standards.md). The agent evaluates suggestions independently, traces how the next change would affect the design, and pauses affected work on SOLID violations or conflicts with known requirements.
 
 | Skill | Use it to |
 | --- | --- |
@@ -18,6 +18,7 @@ All four skills apply the [required design checks](skills/collaborative-tdd/refe
 | [`design-discovery`](skills/design-discovery/SKILL.md) | Compare designs and bring a sequence or class diagram to the developer for approval at any TDD phase. |
 | [`collaborative-tdd`](skills/collaborative-tdd/SKILL.md) | Implement a selected scenario from the approved plan through Red, Green, Refactor, and human review. |
 | [`review-tdd`](skills/review-tdd/SKILL.md) | Review a test or slice against its acceptance criteria, observed test runs, and approved scope. |
+| [`review-feature`](skills/review-feature/SKILL.md) | Discuss critical blockers once the entire approved feature is finished. |
 
 ## Local installation
 
@@ -39,3 +40,5 @@ The agent creates a feature-named Markdown file in your project's planning direc
 The first new production boundary requires approval of a sequence or class diagram before the agent commits to it. Green approval requires an observed failure of the agreed behavior. A missing class or module leaves the test in setup.
 
 TDD tests use public interfaces and mocks or fakes for dependencies. Live integration checks are tracked separately and require approval.
+
+After the final scenario and required checks, `collaborative-tdd` automatically hands off to `review-feature` before sign-off. This read-only review compares the original request with the complete implementation. It raises only evidence-backed issues that block acceptance.

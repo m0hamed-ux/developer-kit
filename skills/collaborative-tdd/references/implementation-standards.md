@@ -1,6 +1,6 @@
 # Implementation standards
 
-## Required design checks across all four skills
+## Required design checks
 
 Assess the developer's proposal and your own design independently against the same criteria, callers, and tests. Explain what the evidence supports. Challenge a conflicting assumption with a concrete counterexample, its impact, and the smallest viable alternative. Treat equivalent choices as preferences and explain the trade-off. For example, explicit inheritance may make a contract easier to spot. It cannot establish that the implementation preserves the contract's behavior.
 

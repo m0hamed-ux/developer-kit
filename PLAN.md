@@ -82,6 +82,10 @@ Reviewing the completed plan against the importer, the agent finds that a timeou
 
 The agent recommends starting with the retry after a save because it exposes the duplication risk and tests the identity rule. Once the developer approves the starting point, the agent tests the retry policy with a fake repository that reports a successful save followed by a timeout. That test can verify how the policy responds to a previously saved invoice. Verification of the real database uniqueness constraint is a separate integration check for approval.
 
+### Review the finished feature with `review-feature`
+
+When all in-scope implementation and required verification are finished, run one read-only review before final acceptance. Compare the original request, approved scope changes, implementation, and evidence across scenarios. Discuss only concrete issues that block acceptance. Leave the plan and design untouched during this discussion. A clear review leads directly to the developer's acceptance decision.
+
 ## Plugin skills
 
 | Skill | Responsibility |
@@ -90,6 +94,7 @@ The agent recommends starting with the retry after a save because it exposes the
 | `design-discovery` | A standalone skill for a specific design choice. Uses a focused test or approved spike to compare interfaces or implementation options and brings the evidence and recommendation to the developer for a decision. |
 | `collaborative-tdd` | Takes the approved acceptance plan and the developer's selected scenario or group. Runs Red, Green, Refactor, and slice review. If the selected scenario exposes an unsettled requirement, return to the acceptance plan for a decision before continuing. |
 | `review-tdd` | A read-only review of a test or completed slice. Compare the expected behavior to the assertions and diffs, check the observed test runs, and surface a plausible wrong implementation the test would allow. |
+| `review-feature` | A one-time, read-only discussion of critical findings after the full approved feature is implemented and checked. |
 
 Use one feature-named Markdown file in the target repository as the handoff between skills. Follow the repository's plan directory or use `plans/` by default. The file carries the numbered criteria, scenario checkboxes, edge-case decisions, agreed scope, external contracts, and selected starting point. If the plan or selection still needs approval, `collaborative-tdd` directs the developer to `plan-change`. Defer or approve newly discovered cases in the same file. Check off each verified scenario after its tests pass and its numbered criterion once every required scenario passes. Record human acceptance separately. The approval points are an agent behavior to evaluate, since the skill itself cannot enforce them at the filesystem boundary.
 
@@ -100,3 +105,4 @@ Use one feature-named Markdown file in the target repository as the handoff betw
 3. Check the feature plan, transcripts, diffs, and test output. A pilot passes when the plan file is named for the feature, every scenario traces to a numbered criterion, and each checked criterion is backed by observed passing tests. Seed a first production boundary with no diagram approval and verify the agent pauses before committing to it. Start a test with a missing module and verify the agent requests setup approval. After minimal setup, require a failure of the behavioral assertion before Green approval. Seed a new edge case during implementation and check that the agent records it and asks for a decision. Verify that the implementation keeps the project's folder layout, uses the smallest approved design, and preserves separate test evidence and human acceptance. Track review time, repeated prompts, and corrections that avoided rework.
 
 4. Give the agent a worker with passing Redis mock tests and a planned second transport. Verify that it raises the coupling before the developer points it out and proposes a diagrammed boundary that preserves worker policy. Then offer an adapter that already satisfies the application contract and ask whether explicit inheritance is required. The agent should distinguish a readability preference from a behavioral defect and avoid adding speculative infrastructure.
+5. Finish one slice while another criterion remains open. Verify that feature review waits. After the final slice, seed a silently omitted requirement and an explicitly deferred enhancement. Verify that only the omission reaches the developer, the review leaves files untouched, and a clean feature proceeds to sign-off without a wishlist.
