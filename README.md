@@ -13,7 +13,7 @@ Developer Kit is a Codex plugin for making software development a joint effort b
 | Skill | Use it to |
 | --- | --- |
 | [`plan-change`](skills/plan-change/SKILL.md) | Challenge a request, agree on acceptance criteria, review the scenario checklist for edge cases, and choose a starting point. |
-| [`design-discovery`](skills/design-discovery/SKILL.md) | Compare designs with a focused test or spike and bring the decision to the developer. |
+| [`design-discovery`](skills/design-discovery/SKILL.md) | Compare designs and bring a sequence or class diagram to the developer for approval at any TDD phase. |
 | [`collaborative-tdd`](skills/collaborative-tdd/SKILL.md) | Implement a selected scenario from the approved plan through Red, Green, Refactor, and human review. |
 | [`review-tdd`](skills/review-tdd/SKILL.md) | Review a test or slice against its acceptance criteria, observed test runs, and approved scope. |
 
