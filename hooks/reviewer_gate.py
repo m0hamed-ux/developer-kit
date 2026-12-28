@@ -1,4 +1,4 @@
-"""Codex PreToolUse check for Developer Kit final reviewers. No project writes."""
+"""PreToolUse check for Developer Kit final reviewers in Codex and Claude Code."""
 
 import json
 from pathlib import Path
@@ -19,14 +19,15 @@ HEADER = "Developer-Kit-Review:"
 
 def reviewer_request(args):
     """Use an explicit first line because multiple features can be in progress."""
-    parts = [args.get("message", "")]
+    parts = [args.get("message", ""), args.get("prompt", "")]
     parts.extend(item.get("text", "") for item in args.get("items") or [] if isinstance(item, dict))
     text = "\n".join(part for part in parts if isinstance(part, str)).strip()
-    names = {args.get("task_name"), args.get("agent_type")}
+    names = {args.get("task_name"), args.get("agent_type"), args.get("subagent_type")}
     hints = {
         role for role in ROLES
         if role in names or "dk_" + role.replace("-", "_") in names
         or f"$developer-kit:{role}" in text
+        or f"/developer-kit:{role}" in text
         or f"/skills/{role}/SKILL.md" in text.replace("\\", "/")
     }
     if not hints and HEADER not in text:
@@ -184,5 +185,5 @@ if __name__ == "__main__":
             "permissionDecisionReason": f"Developer Kit: {error}",
         }}))
     else:
-        # Leave unrelated calls and eligible reviews to normal Codex permissions.
+        # Leave unrelated calls and eligible reviews to normal host permissions.
         print("{}")

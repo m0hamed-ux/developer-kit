@@ -95,6 +95,15 @@ class ReviewerGateTest(unittest.TestCase):
                 self.write(PLAN.replace(old, new))
                 self.assertTrue(self.check())
 
+    def test_claude_agent_prompt(self):
+        args = {"subagent_type": "general-purpose",
+                "prompt": "Developer-Kit-Review: design-reviewer streams\nCheck the design."}
+        self.assertIsNone(self.check(tool="Agent", args=args))
+        self.write(PLAN.replace("final-review", "implementation"))
+        self.assertTrue(self.check(tool="Agent", args=args))
+        self.assertTrue(self.check(tool="Agent", args={"prompt": "Use /developer-kit:design-reviewer"}))
+        self.assertIsNone(self.check(tool="Agent", args={"prompt": "Review the UI"}))
+
     def test_unrelated_agents_are_untouched(self):
         self.plan.unlink()
         self.assertIsNone(self.check(args={"message": "Review the design of AC1", "task_name": "design"}))

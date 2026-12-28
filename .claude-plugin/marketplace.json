@@ -1,0 +1,12 @@
+{
+  "name": "developer-kit-dev",
+  "description": "Developer Kit for Claude Code",
+  "owner": { "name": "m0hamed-ux" },
+  "plugins": [
+    {
+      "name": "developer-kit",
+      "source": "./",
+      "description": "Collaborative test-driven development, design discovery, and independent feature reviews."
+    }
+  ]
+}

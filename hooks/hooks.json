@@ -2,12 +2,12 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "^(spawn_agent|Agent)$",
+        "matcher": "^Agent$",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 -I -B \"${PLUGIN_ROOT}/hooks/reviewer_gate.py\"",
-            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"function Invoke-ReviewerGate { if (Get-Command uv.exe -CommandType Application -ErrorAction Ignore) { & (uv.exe python find --no-cache --offline --no-config --no-project '>=3.11') @args } elseif (Get-Command py.exe -CommandType Application -ErrorAction Ignore) { py.exe -3 @args } else { python.exe @args } }; Invoke-ReviewerGate -I -B (Join-Path ([Environment]::GetEnvironmentVariable('PLUGIN_ROOT')) 'hooks/reviewer_gate.py')\"",
+            "shell": "bash",
+            "command": "set -- -I -B \"${CLAUDE_PLUGIN_ROOT}/hooks/reviewer_gate.py\"; if command -v uv >/dev/null 2>&1; then exec \"$(uv python find --no-cache --offline --no-config --no-project '>=3.11')\" \"$@\"; elif command -v py >/dev/null 2>&1; then exec py -3 \"$@\"; else exec python3 \"$@\"; fi",
             "timeout": 10,
             "statusMessage": "Checking Developer Kit reviewer eligibility"
           }

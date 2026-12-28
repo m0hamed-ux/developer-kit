@@ -43,7 +43,7 @@ Resolve each field independently. Feature values replace corresponding project v
 
 ## Reviewer dispatch
 
-Use the same project working directory for each launch. The first line of the subagent message must contain the exact role slug and active feature slug, for example:
+Use the same project working directory for each launch. Put the handoff in the Codex subagent message or the Claude Code Agent tool's `prompt` field. The first line must contain the exact role slug and active feature slug, for example:
 
 ```text
 Developer-Kit-Review: design-reviewer streams
