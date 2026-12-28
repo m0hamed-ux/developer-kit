@@ -20,7 +20,10 @@ The skills share [required design checks](skills/collaborative-tdd/references/im
 | [`collaborative-tdd`](skills/collaborative-tdd/SKILL.md) | Implement a selected scenario from the approved plan through Red, Green, Refactor, and human review. |
 | [`resume-development`](skills/resume-development/SKILL.md) | Recover the active scenario, last verified result, and pending decision after an interruption or handoff. |
 | [`review-tdd`](skills/review-tdd/SKILL.md) | Review a test or slice against its acceptance criteria, observed test runs, and approved scope. |
-| [`review-feature`](skills/review-feature/SKILL.md) | Discuss critical blockers once the entire approved feature is finished. |
+| [`review-feature`](skills/review-feature/SKILL.md) | Coordinate the three final reviewers and discuss verified blockers before sign-off. |
+| [`requirements-reviewer`](skills/requirements-reviewer/SKILL.md) | Check the completed feature against the original request, approved changes, and evidence. |
+| [`design-reviewer`](skills/design-reviewer/SKILL.md) | Check the delivered architecture against approved boundaries, contracts, and known changes. |
+| [`refactoring-checker`](skills/refactoring-checker/SKILL.md) | Check finished code and tests for SOLID violations and clean-code problems that block acceptance. |
 
 ## Local installation
 
@@ -47,11 +50,15 @@ The first new production boundary requires approval of a sequence or class diagr
 
 TDD tests use public interfaces and mocks or fakes for dependencies. Live integration checks are tracked separately and require approval.
 
-After the final scenario and required checks, `collaborative-tdd` automatically hands off to `review-feature` before sign-off. This read-only review compares the original request with the complete implementation. It raises only evidence-backed issues that block acceptance.
+## Independent final review
+
+After all approved scenarios, implementation, refactoring, and required checks are complete, `collaborative-tdd` hands off to `review-feature`. The coordinator launches one subagent per specialty. Each receives the same feature evidence and its own instructions for read-only review. The three reviewers stay idle during planning, design discovery, implementation, and slice review.
+
+The coordinator checks the reports against the code, combines duplicate findings, and brings only confirmed blockers to the developer. If a reviewer cannot run, it identifies the missing review before sign-off. The developer decides whether to approve follow-up work or accept a clear feature.
 
 ## Feature documentation
 
-All seven skills follow the [documentation standards](skills/collaborative-tdd/references/documentation-standards.md). Developer Kit keeps documentation under your project's `docs/` directory and never edits your project's `README.md`.
+All ten skills follow the [documentation standards](skills/collaborative-tdd/references/documentation-standards.md). Developer Kit keeps documentation under your project's `docs/` directory and never edits your project's `README.md`.
 
 - **Simple features** keep the checklist, decisions, rationale, diagrams, and test results together in a file such as `docs/features/empty-cart.md`.
 - **Complex features** start at `docs/features/streams/plan.md`. The plan links to `design.md` for the current approved design and to individual files under `decisions/` for significant choices, alternatives, consequences, and changes of direction.

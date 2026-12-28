@@ -1,17 +1,32 @@
 ---
 name: review-feature
-description: Review a finished feature for critical omissions and failures across the complete implementation. Run once at feature completion or on explicit review of a completed feature. Skip planning, design exploration, and individual TDD slices.
+description: Coordinate three independent subagent reviews of an entire finished feature and report critical blockers before sign-off. Run once at feature completion or on explicit review of a completed feature. Skip planning, design exploration, and individual TDD slices.
 ---
 
 # Review a finished feature
 
 This is a read-only discussion before final sign-off. Keep all files untouched. Apply the [documentation standards](../collaborative-tdd/references/documentation-standards.md) only to critical omissions or contradictions that misrepresent delivery. The overview update belongs to `collaborative-tdd` after human acceptance. Its absence before sign-off is expected. Leave fixes, new requirements, and design work to a separate developer decision.
 
-## Workflow
+## Confirm full completion before delegation
 
-1. **Confirm completion.** Start only when the entire approved feature has been delivered for review. If an in-scope scenario, implementation step, or required check is still in progress, stop at the current workflow step. If completion is unclear, ask which work remains. Explicitly deferred work and optional checks fall outside the completion gate.
-2. **Reconcile the original request with delivery.** Read the original goal, approved scope changes, criteria, decisions, implementation, and test evidence. Look for requirements silently lost between the request and the checklist. Trace the full behavior across the actual entry points and component boundaries. Check consequential edge cases, failure paths, and regressions that passing isolated tests could miss. Honor explicit deferrals. Treat mocks as evidence only for the contract they exercise.
-3. **Keep only critical findings.** Report an issue only if you can identify a concrete failure or omission, cite evidence, and explain why it blocks acceptance. Examples include a missing required outcome, a supported path that loses data or duplicates a consequential action, or a mandatory guarantee claimed without the required verification. Use the [shared design checks](../collaborative-tdd/references/implementation-standards.md) to assess impact. Omit speculative risks, optional improvements, style preferences, and general architecture advice.
-4. **Discuss the decision.** Group findings by root cause. For each, name the affected requirement, triggering scenario, evidence location, consequence, and smallest correction or verification needed. End with one decision question about the most consequential blocker. Wait for the developer before starting any follow-up work.
+Check the whole approved plan, including other scenario groups. Every in-scope scenario, implementation step, refactoring task, and required check must be complete. Exclude explicit deferrals and optional checks. If work remains, identify the next unfinished item and return without spawning anyone. If completion is unclear, ask for the missing evidence first. A passing slice, design approval, or refactoring checkpoint never triggers these reviewers.
 
-If evidence needed to judge a critical requirement is missing, identify it and ask for it. For a clear review, use only “No critical findings” and one feature acceptance question. Leave the checklist, test history, and deferred work in the feature plan.
+Run once for the finished feature before sign-off. Reuse a completed review on status, resume, and acceptance replies. Resume only unfinished reviewer work for the same revision. A newly completed revision after material changes or an explicit request to repeat a finished review can start a fresh round.
+
+## Delegate independent reviews
+
+1. Prepare a neutral handoff with the original request, explicit scope changes and deferrals, feature plan path, relevant decisions and diagrams, delivered revision including working tree changes, and test evidence. Include the basis for full completion. Use paths where possible. Omit your verdict and other reviewers' conclusions.
+2. Spawn three separate subagents, one per row below. Use fresh contexts without the implementation conversation where supported. Run them in parallel when capacity allows, otherwise in sequence. Explicitly instruct each agent to read its own linked `SKILL.md` and follow the [reviewer protocol](references/reviewer-protocol.md). Resolve paths relative to this installed skill and pass the absolute paths to the subagent. Require read-only inspection and a report back to you. No further delegation.
+3. Wait for all three reports before sign-off. If a reviewer cannot run, retry the missing role when possible. If delegation is unavailable, a role remains incomplete, or evidence is missing, disclose the gap and report any verified blockers. Do not claim independent review or request acceptance of a partially reviewed feature.
+
+| Subagent | Explicit skill | Assignment |
+| --- | --- | --- |
+| Requirements reviewer | [`$developer-kit:requirements-reviewer`](../requirements-reviewer/SKILL.md) | Compare the request and approved outcomes with delivery and test evidence. |
+| Design reviewer | [`$developer-kit:design-reviewer`](../design-reviewer/SKILL.md) | Trace actual boundaries, contracts, decisions, and known future changes. |
+| Refactoring checker | [`$developer-kit:refactoring-checker`](../refactoring-checker/SKILL.md) | Inspect the implementation and tests for SOLID and consequential clean-code defects. |
+
+## Return one decision
+
+Verify each claim against the actual artifacts and [required design checks](../collaborative-tdd/references/implementation-standards.md). Resolve disagreements using evidence, without voting. Group repeated findings by root cause. Keep confirmed SOLID violations and conflicts with known requirements blocking even with passing tests. Exclude unsupported claims, preferences, speculative risks, and optional improvements.
+
+For each blocker, name the requirement or contract, triggering example, evidence location, impact, and smallest correction or verification. End with one question about the most consequential decision or missing evidence. Wait for the developer before any follow-up work. Only after all three reviews finish and no blockers remain, use just “No critical findings” and one feature acceptance question. Leave recording the result and acceptance to `collaborative-tdd`.

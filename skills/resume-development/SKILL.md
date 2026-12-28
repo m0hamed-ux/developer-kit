@@ -26,7 +26,7 @@ Use the [documentation standards](../collaborative-tdd/references/documentation-
 | The expected behavioral assertion failed and still applies | State the smallest change and request Green approval if pending. If already approved, identify the remaining implementation or verification step. |
 | A later change regressed previously verified behavior | Flag affected checks and sign-off as stale. Keep the approved requirement. Green permission covered the completed change only. Re-establish behavioral Red for the regression and seek fresh Green approval before repair. |
 | Implementation or refactoring is partially complete | Inspect the existing work before proposing further edits. Verify outstanding checks, preserve passing scenarios, and distinguish test results from human acceptance. |
-| The selected slice is finished | Check the entire approved scope. Recover pending slice acceptance or selection. Only a complete feature is eligible for [review-feature](../review-feature/SKILL.md). Preserve an existing review outcome and any outstanding sign-off. |
+| The selected slice is finished | Check the entire approved scope. Recover pending slice acceptance or selection. Only a complete feature is eligible for [review-feature](../review-feature/SKILL.md). Check the reviewed revision and all three reviewer statuses. Resume missing reviews through the coordinator only for a complete feature. Preserve a previously completed review and outstanding sign-off, including older plans without individual reviewer statuses. |
 | The feature was accepted | Check its entry in `docs/overview.md`. If missing or stale, identify the pending documentation step in `collaborative-tdd`. Keep status requests read-only. |
 
 ## Hand back

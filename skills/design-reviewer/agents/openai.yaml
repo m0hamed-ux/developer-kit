@@ -1,0 +1,5 @@
+interface:
+  display_name: "Design Reviewer"
+  short_description: "Check delivered boundaries against approved designs"
+policy:
+  allow_implicit_invocation: false

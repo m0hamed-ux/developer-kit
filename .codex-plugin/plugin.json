@@ -1,6 +1,6 @@
 {
   "name": "developer-kit",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "A toolkit for developers and coding agents to build software together.",
   "skills": "./skills/",
   "interface": {

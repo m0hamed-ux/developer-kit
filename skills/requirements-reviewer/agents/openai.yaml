@@ -1,0 +1,5 @@
+interface:
+  display_name: "Requirements Reviewer"
+  short_description: "Check the finished feature against approved outcomes"
+policy:
+  allow_implicit_invocation: false

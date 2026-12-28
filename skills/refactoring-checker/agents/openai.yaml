@@ -1,0 +1,5 @@
+interface:
+  display_name: "Refactoring Checker"
+  short_description: "Check finished code for SOLID and clean-code defects"
+policy:
+  allow_implicit_invocation: false
