@@ -1,6 +1,6 @@
 {
   "name": "developer-kit",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "author": { "name": "m0hamed-ux" },
   "description": "Collaborative test-driven development, design discovery, and independent feature reviews."
 }
