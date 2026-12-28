@@ -5,7 +5,7 @@ description: Review a TDD acceptance test or implementation slice without editin
 
 # Review a TDD slice
 
-Review the selected test or diff against the developer's approved intent. Keep the plan, source, and test files unchanged. The developer decides what to accept or revise. Read and apply the [required design checks](../collaborative-tdd/references/implementation-standards.md) independently, including for an already approved design. End each reply with a question for the developer or one concrete suggested next step.
+Review the selected test or diff against the developer's approved intent. Keep all files unchanged. Check the plan and linked records against the [documentation standards](../collaborative-tdd/references/documentation-standards.md). Flag significant choices missing a rationale or approval, discrepancies between the design and implementation, and any edits to the project's README or documentation outside `docs/` in the slice. The developer decides what to accept or revise. Read and apply the [required design checks](../collaborative-tdd/references/implementation-standards.md) independently, including for an already approved design. End each reply with a question for the developer or one concrete suggested next step.
 
 ## Workflow
 

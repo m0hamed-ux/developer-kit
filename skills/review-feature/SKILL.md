@@ -5,7 +5,7 @@ description: Review a finished feature for critical omissions and failures acros
 
 # Review a finished feature
 
-This is a read-only discussion before final sign-off. Keep the plan, tests, and code untouched. Leave fixes, new requirements, and design work to a separate developer decision.
+This is a read-only discussion before final sign-off. Keep all files untouched. Apply the [documentation standards](../collaborative-tdd/references/documentation-standards.md) only to critical omissions or contradictions that misrepresent delivery. The overview update belongs to `collaborative-tdd` after human acceptance. Its absence before sign-off is expected. Leave fixes, new requirements, and design work to a separate developer decision.
 
 ## Workflow
 

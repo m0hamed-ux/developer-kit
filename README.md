@@ -37,9 +37,9 @@ In a new Codex chat, start with a planning request.
 $developer-kit:plan-change Help me plan how to retry failed invoice imports.
 ```
 
-The agent creates a feature-named Markdown file in your project's planning directory, or under `plans/` by default. Once you've approved the plan and selected a scenario, invoke `$developer-kit:collaborative-tdd` and point it at that file. It records test evidence, checks off verified criteria, and adds any newly discovered cases for your review. Human acceptance is recorded separately from passing tests.
+The agent creates a plan under `docs/features/`. Once you've approved the plan and selected a scenario, invoke `$developer-kit:collaborative-tdd` and point it at that file. It records test evidence, checks off verified criteria, and adds any newly discovered cases for your review. Human acceptance is recorded separately from passing tests.
 
-To pick up a feature in a new chat, try `$developer-kit:resume-development Where did we stop on plans/streams.md?` The agent checks the plan's development state against the code, Git changes, and recorded results. A status request leaves the project untouched. Ask to continue and the agent returns to the last supported step, preserving prior approvals and pausing at any unresolved decision.
+To pick up a feature in a new chat, try `$developer-kit:resume-development Where did we stop on docs/features/streams/plan.md?` The agent checks the plan's development state against the code, Git changes, and recorded results. A status request leaves the project untouched. Ask to continue and the agent returns to the last supported step, preserving prior approvals and pausing at any unresolved decision.
 
 At any phase, a new tool, framework, library, or service triggers `select-technology`. You can also ask `$developer-kit:select-technology` directly. The agent checks what the project already supports, compares alternatives, and explains its recommendation. You can approve the choice, defer installation, or explicitly approve both together. The feature plan records the scope of each approval so routine reuse can continue without repeated prompts.
 
@@ -48,3 +48,12 @@ The first new production boundary requires approval of a sequence or class diagr
 TDD tests use public interfaces and mocks or fakes for dependencies. Live integration checks are tracked separately and require approval.
 
 After the final scenario and required checks, `collaborative-tdd` automatically hands off to `review-feature` before sign-off. This read-only review compares the original request with the complete implementation. It raises only evidence-backed issues that block acceptance.
+
+## Feature documentation
+
+All seven skills follow the [documentation standards](skills/collaborative-tdd/references/documentation-standards.md). Developer Kit keeps documentation under your project's `docs/` directory and never edits your project's `README.md`.
+
+- **Simple features** keep the checklist, decisions, rationale, diagrams, and test results together in a file such as `docs/features/empty-cart.md`.
+- **Complex features** start at `docs/features/streams/plan.md`. The plan links to `design.md` for the current approved design and to individual files under `decisions/` for significant choices, alternatives, consequences, and changes of direction.
+
+If the feature grows, the agent asks before splitting the file. After you accept the whole feature, the agent adds or updates a short description and links in `docs/overview.md`. Deferred work stays in the feature documentation.
