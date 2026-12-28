@@ -16,6 +16,12 @@ Check all five SOLID principles before recommending a design or committing to it
 
 **Block on violations.** When the proposed or changed design violates SOLID, breaks an existing contract, or obstructs a known future requirement, pause affected work. Identify the evidence, consequence, and smallest compliant correction. Bring material choices to diagrammed design review. Resume only when the conflict is resolved and the developer has approved the revised choice. Keep unrelated legacy issues separate. A hypothetical variation alone cannot block work.
 
+## Technology decisions
+
+At any phase, use [select-technology](../../select-technology/SKILL.md) before choosing, adopting, installing, replacing, materially upgrading, or expanding the approved use of a project technology. This covers libraries, frameworks, databases, external APIs and services, test and development tools, build tools, package managers, and infrastructure. Include temporary tools and experiments. Routine use of established tools within their approved scope can continue.
+
+Pause affected work for the comparison and developer decision. Track selection and installation permission separately. In read-only reviews, report relevant gaps within the review's scope and leave decisions and edits for follow-up.
+
 ## Implementation defaults
 
 1. **Follow the project's architecture.** Inspect the folder tree, nearest comparable feature, test layout, and relevant project guidance. Identify where production behavior, adapters, and tests belong before editing. Put each responsibility in its existing home. In a new area, create only the directories and files needed to keep those responsibilities clear. A single existing module can be the right scope when the change has one concern. Keep production code and tests in their respective locations.

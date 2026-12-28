@@ -17,13 +17,15 @@ Read and apply the [required design checks](../collaborative-tdd/references/impl
 4. **Review the completed plan.** Compare the full checklist against the request, existing behavior, and relevant boundaries. Look for a missing ordinary case, an ambiguous outcome, a failure or boundary case, and a plausible regression where each could matter. If you find a gap, show the affected criterion, a concrete example, and the consequence. Ask the developer to add the case, revise the criterion, or defer it explicitly. Update and recheck the affected criteria. In the handoff, state what the review found and how each gap was resolved or deferred. Wait for those decisions before recommending a start.
 5. **Recommend a starting point.** After the review is clear, recommend one scenario or a small group with a shared behavior. Explain why it comes first and give the order for a group. Record the proposed scope and where production code and tests belong, following the repository's architecture. Flag the first new production boundary for explicit approval with a `design-discovery` diagram before a test or implementation commits to it. Save the selected starting point and approvals when given. Hand the same file to `collaborative-tdd` when the developer asks to begin.
 
+As technology needs surface, record them against the affected criteria. Use [select-technology](../select-technology/SKILL.md) before committing the plan to a tool or provider. Keep independent scenarios open for selection while a technology decision is deferred. Leave installation to an approved execution step.
+
 Before handoff, check the proposed boundaries against SOLID and the next foreseeable change. Record the affected components and what must remain stable under decisions and open questions. If a proposed boundary fails the checks, use [design discovery](../design-discovery/SKILL.md) to resolve it before starting the affected work. Keep the plan focused on current behavior.
 
 End each reply with the decision you need the developer to make or one concrete suggested next step. Put the plan link and findings before that final line.
 
 ## Plan format
 
-Use a compact checklist in the feature plan file. Keep it current as the developer resolves choices.
+Use a compact checklist in the feature plan file. Keep it current as the developer resolves choices. Omit the technology table when there is no technology decision.
 
 ```markdown
 # Feature name
@@ -37,6 +39,10 @@ Use a compact checklist in the feature plan file. Keep it current as the develop
     - [ ] Scenario — starting state, action, expected result
 
 ## Decisions and open questions
+
+| Criterion and scope | Technology | Rationale | Selection | Installation permission |
+| --- | --- | --- | --- | --- |
+| AC1, affected component | Candidate and version | Reason and evidence | Pending | Pending |
 
 ## Selected scope and starting scenario
 

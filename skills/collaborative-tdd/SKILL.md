@@ -18,6 +18,10 @@ Read and apply the [required design checks](references/implementation-standards.
 5. **Review the slice.** Show the plan, checked criteria, diff, Red and Green results, and work still pending. Confirm the test rejects a plausible wrong implementation and that the diff respects scope and design standards. Repeat in order within the approved group. While approved work remains, ask for slice acceptance and record it when given. Starting another slice requires a separate selection.
 6. **Finish the feature.** Only after the last in-scope scenario, refactoring, and required checks are complete, automatically follow [review-feature](../review-feature/SKILL.md) once before asking for final acceptance. Check the whole approved plan, since the selected group may be only part of the feature. Exclude explicit deferrals and optional checks. For the final handoff, keep slice evidence in the plan and use the feature review's response format. A clear review allows one acceptance question covering the final slice and feature. Record the developer's acceptance in the plan when given. Skip repeat reviews on status or acceptance replies.
 
+## Check technology decisions at any phase
+
+Check the plan before relying on a tool or dependency, including test setup. For a new choice or pending installation, follow [select-technology](../select-technology/SKILL.md) before changing files or running a command that depends on it. Record the decision and resume the same phase. Keep technology selection, installation, diagram approval, and Green approval distinct. Reuse prior approvals within scope.
+
 ## Isolate the test through interfaces
 
 Exercise the real unit through its public contract. Inject a mock, stub, or fake for each dependency the scenario exercises. Reuse existing interfaces and test tools. If there is no suitable boundary, ask for approval of the smallest interface or seam the test needs. A unit with no collaborators needs only its public inputs and outputs. Keep the behavior under test real so a double cannot supply the outcome the test is meant to prove.

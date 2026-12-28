@@ -15,6 +15,7 @@ The skills share [required design checks](skills/collaborative-tdd/references/im
 | Skill | Use it to |
 | --- | --- |
 | [`plan-change`](skills/plan-change/SKILL.md) | Challenge a request, agree on acceptance criteria, review the scenario checklist for edge cases, and choose a starting point. |
+| [`select-technology`](skills/select-technology/SKILL.md) | Compare credible options with sources, recommend one, and ask for selection and installation decisions separately. |
 | [`design-discovery`](skills/design-discovery/SKILL.md) | Compare designs and bring a sequence or class diagram to the developer for approval at any TDD phase. |
 | [`collaborative-tdd`](skills/collaborative-tdd/SKILL.md) | Implement a selected scenario from the approved plan through Red, Green, Refactor, and human review. |
 | [`review-tdd`](skills/review-tdd/SKILL.md) | Review a test or slice against its acceptance criteria, observed test runs, and approved scope. |
@@ -36,6 +37,8 @@ $developer-kit:plan-change Help me plan how to retry failed invoice imports.
 ```
 
 The agent creates a feature-named Markdown file in your project's planning directory, or under `plans/` by default. Once you've approved the plan and selected a scenario, invoke `$developer-kit:collaborative-tdd` and point it at that file. It records test evidence, checks off verified criteria, and adds any newly discovered cases for your review. Human acceptance is recorded separately from passing tests.
+
+At any phase, a new tool, framework, library, or service triggers `select-technology`. You can also ask `$developer-kit:select-technology` directly. The agent checks what the project already supports, compares alternatives, and explains its recommendation. You can approve the choice, defer installation, or explicitly approve both together. The feature plan records the scope of each approval so routine reuse can continue without repeated prompts.
 
 The first new production boundary requires approval of a sequence or class diagram before the agent commits to it. Green approval requires an observed failure of the agreed behavior. A missing class or module leaves the test in setup.
 

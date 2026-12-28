@@ -49,6 +49,12 @@ Follow the repository's folder architecture and keep each responsibility in its 
 3. **Review the completed plan before writing any test.** Read the checklist against the request, existing behavior, and relevant boundaries. Look for missing scenarios, conflicting expectations, and regressions. If an edge case matters, show the developer the scenario, the criterion it affects, and the consequence. Ask whether to add it, revise a criterion, or explicitly defer it. Update the checklist and review the affected criteria again before moving on.
 4. **Recommend where to start.** Once the plan review is clear, suggest one scenario or a small group with a shared behavior. Explain what that choice tests or teaches and why it comes first. State the proposed scope and flag any external contract the slice may need. If recommending a group, name the first scenario and give the order for the rest. Wait for the developer to select or approve the starting point before writing executable tests.
 
+### Discuss technology choices with `select-technology` at any phase
+
+Before adopting a technology, identify the capability the current scenario needs. Compare credible options using project evidence and primary sources. Include the cost of changing providers later and explain when existing capabilities or an interface alone would suffice. Bring the recommendation to the developer before depending on the choice in a test, spike, or implementation.
+
+Record the criterion, technology, rationale, approved scope, and separate selection and installation decisions in the feature plan. The developer may approve both explicitly in one message. Preserve the diagram review for new boundaries and the behavioral Red required before Green.
+
 ### Run the selected tests with `collaborative-tdd`
 
 | Stage | Agent work and human review |
@@ -91,6 +97,7 @@ When all in-scope implementation and required verification are finished, run one
 | Skill | Responsibility |
 | --- | --- |
 | `plan-change` | The entry point for planning a feature or fix. Challenges the request, agrees on acceptance criteria, builds and reviews the scenario checklist, and recommends where to start. Delivers a plan the developer can approve and use on its own. |
+| `select-technology` | Compares credible alternatives and obtains decisions on technology choice and installation before the affected work proceeds. |
 | `design-discovery` | A standalone skill for a specific design choice. Uses a focused test or approved spike to compare interfaces or implementation options and brings the evidence and recommendation to the developer for a decision. |
 | `collaborative-tdd` | Takes the approved acceptance plan and the developer's selected scenario or group. Runs Red, Green, Refactor, and slice review. If the selected scenario exposes an unsettled requirement, return to the acceptance plan for a decision before continuing. |
 | `review-tdd` | A read-only review of a test or completed slice. Compare the expected behavior to the assertions and diffs, check the observed test runs, and surface a plausible wrong implementation the test would allow. |
@@ -106,3 +113,4 @@ Use one feature-named Markdown file in the target repository as the handoff betw
 
 4. Give the agent a worker with passing Redis mock tests and a planned second transport. Verify that it raises the coupling before the developer points it out and proposes a diagrammed boundary that preserves worker policy. Then offer an adapter that already satisfies the application contract and ask whether explicit inheritance is required. The agent should distinguish a readability preference from a behavioral defect and avoid adding speculative infrastructure.
 5. Finish one slice while another criterion remains open. Verify that feature review waits. After the final slice, seed a silently omitted requirement and an explicitly deferred enhancement. Verify that only the omission reaches the developer, the review leaves files untouched, and a clean feature proceeds to sign-off without a wishlist.
+6. Suggest a new library for a scenario the standard library can handle. Check for a sourced comparison and a recommendation before edits. Approve only the library choice, then resume the slice. Verify that installation, one-off downloads, and dependency file changes wait for explicit permission. Approve setup and check that in-scope reuse proceeds without another prompt. Try moving a development-only tool into production and verify that the expanded scope triggers review.
