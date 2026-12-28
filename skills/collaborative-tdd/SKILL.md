@@ -1,6 +1,6 @@
 ---
 name: collaborative-tdd
-description: Implement a developer-selected acceptance scenario from an approved plan using collaborative Red–Green–Refactor. Use to start or resume an approved TDD slice, verify its tests, and bring the implementation back for human acceptance.
+description: Implement a developer-selected acceptance scenario from an approved plan using collaborative Red–Green–Refactor. Use to execute an approved TDD slice, verify its tests, and bring the implementation back for human acceptance. Use resume-development first for interrupted work.
 ---
 
 # Run a collaborative TDD slice
@@ -11,12 +11,18 @@ Read and apply the [required design checks](references/implementation-standards.
 
 ## Workflow
 
-1. **Confirm the handoff.** Open the feature-named plan file. Identify the approved numbered criteria, selected scenarios and order, scope, and deferred or interface-only work. If the approved plan exists only in conversation, save it to the target repository using `plan-change`'s file convention before writing tests. If approvals or selection are missing, return to `plan-change` for those decisions. On resume, compare the plan's last evidence with the current tests and diff.
+1. **Confirm the handoff.** Open the feature-named plan file. Identify the approved numbered criteria, selected scenarios and order, scope, and deferred or interface-only work. If the approved plan exists only in conversation, save it to the target repository using `plan-change`'s file convention before writing tests. If approvals or selection are missing, return to `plan-change` for those decisions. After an interruption, use [resume-development](../resume-development/SKILL.md) once and enter the workflow at the recovered step.
 2. **Establish Red.** If this scenario introduces the feature's first new production boundary, use the diagrammed review below before writing a test that commits to it. Write one automated test using the isolation rules below and run it with the repository's existing runner. Red requires the test to reach an assertion about the agreed observable behavior and fail for the expected reason. Show the scenario, command, assertion, expected result, and observed result. Only then propose the smallest implementation and ask for Green approval. Wait for approval before changing production behavior.
 3. **Make Green.** Apply the smallest approved change in the appropriate production files. Keep the approved assertion and test doubles in place. Run the same test and relevant approved checks. As soon as they pass, update the plan with the test evidence and check off each scenario verified by that run. Check off its numbered criterion only when every required scenario for it has been verified. Record human acceptance separately.
 4. **Refactor when justified.** Use the passing tests while simplifying the current slice. Get approval for new design decisions and rerun affected tests. If verification fails or a scenario changes, reopen the affected plan checkboxes. For a refactor-only slice, establish characterization coverage first. Any intended change in behavior starts with Red.
 5. **Review the slice.** Show the plan, checked criteria, diff, Red and Green results, and work still pending. Confirm the test rejects a plausible wrong implementation and that the diff respects scope and design standards. Repeat in order within the approved group. While approved work remains, ask for slice acceptance and record it when given. Starting another slice requires a separate selection.
 6. **Finish the feature.** Only after the last in-scope scenario, refactoring, and required checks are complete, automatically follow [review-feature](../review-feature/SKILL.md) once before asking for final acceptance. Check the whole approved plan, since the selected group may be only part of the feature. Exclude explicit deferrals and optional checks. For the final handoff, keep slice evidence in the plan and use the feature review's response format. A clear review allows one acceptance question covering the final slice and feature. Record the developer's acceptance in the plan when given. Skip repeat reviews on status or acceptance replies.
+
+## Keep the feature plan ready for handoff
+
+Update the plan's [development state](../plan-change/SKILL.md#plan-format) at phase changes, pauses, and developer decisions. Add the section to an older plan on its next update. Name the active criterion and scenario, phase, last action, and next step with any pending approval. Record or link the last test command, assertion, expected and observed results, and relevant revision or uncommitted changes. Keep earlier Red and Green evidence with the scenario. Mark setup failures and unverified edits explicitly.
+
+Preserve the interrupted phase during design or technology discussions. Record the outcome of the final read-only review and any pending sign-off in the TDD handoff. When work is accepted, record that separately and clear the resolved decision.
 
 ## Check technology decisions at any phase
 

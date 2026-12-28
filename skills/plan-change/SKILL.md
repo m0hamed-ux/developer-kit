@@ -25,7 +25,7 @@ End each reply with the decision you need the developer to make or one concrete 
 
 ## Plan format
 
-Use a compact checklist in the feature plan file. Keep it current as the developer resolves choices. Omit the technology table when there is no technology decision.
+Use a compact checklist in the feature plan file. Keep it current as the developer resolves choices. Omit the technology table when there is no technology decision. Initialize the development state while planning and refresh it at handoff. Preserve any ongoing TDD phase when revisiting a criterion. Keep one current checkpoint for [resume-development](../resume-development/SKILL.md) and retain earlier evidence and approvals with their scenarios.
 
 ```markdown
 # Feature name
@@ -47,4 +47,11 @@ Use a compact checklist in the feature plan file. Keep it current as the develop
 ## Selected scope and starting scenario
 
 Record the recommendation, selection, and developer approval as they happen.
+
+## Development state
+
+- Active criterion and scenario — awaiting selection
+- Phase and last completed action — planning, draft created
+- Last verification — no tests run yet
+- Next action and pending decision — review draft with developer
 ```

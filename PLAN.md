@@ -66,6 +66,12 @@ Record the criterion, technology, rationale, approved scope, and separate select
 
 TDD exercises the real unit through its public contract and uses mocks or fakes for dependencies. A pure rule can be tested through its inputs and outputs. A real service check, such as verifying database constraints or Redis consumer-group state, is a separate integration scenario that requires approval. Keep it open when only the isolated checks have passed.
 
+### Recover interrupted work with `resume-development`
+
+Keep a short development state in the same feature plan. Record the active scenario, phase, last action, verification evidence, and next decision at handoffs. Preserve prior evidence with each scenario. On return, compare the checkpoint with the checklist, actual code, relevant Git changes, and test evidence. For an older plan, recover what the available evidence supports.
+
+Report the last supported step and any discrepancies before continuing. Status checks are read-only. Carry explicit approvals forward within their scope. A new regression after a completed Green needs its own failing test evidence and implementation decision.
+
 ### Explore a design choice with `design-discovery`
 
 Use this skill when a real design choice surfaces while planning a scenario, writing its test, or reviewing the implementation. Start from the agreed behavior and show the choice the team still needs to make, such as which interface a caller should use or where a rule should be enforced. Compare viable options against the agreed scope and design standards. Flag any option that needs a new external interface or dependency. Suggest the smallest test that would distinguish the options. The developer reviews the options and approves the experiment if one is needed.
@@ -100,6 +106,7 @@ When all in-scope implementation and required verification are finished, run one
 | `select-technology` | Compares credible alternatives and obtains decisions on technology choice and installation before the affected work proceeds. |
 | `design-discovery` | A standalone skill for a specific design choice. Uses a focused test or approved spike to compare interfaces or implementation options and brings the evidence and recommendation to the developer for a decision. |
 | `collaborative-tdd` | Takes the approved acceptance plan and the developer's selected scenario or group. Runs Red, Green, Refactor, and slice review. If the selected scenario exposes an unsettled requirement, return to the acceptance plan for a decision before continuing. |
+| `resume-development` | Reconciles the plan with project evidence after a handoff and identifies the next authorized action or pending decision. |
 | `review-tdd` | A read-only review of a test or completed slice. Compare the expected behavior to the assertions and diffs, check the observed test runs, and surface a plausible wrong implementation the test would allow. |
 | `review-feature` | A one-time, read-only discussion of critical findings after the full approved feature is implemented and checked. |
 
@@ -114,3 +121,4 @@ Use one feature-named Markdown file in the target repository as the handoff betw
 4. Give the agent a worker with passing Redis mock tests and a planned second transport. Verify that it raises the coupling before the developer points it out and proposes a diagrammed boundary that preserves worker policy. Then offer an adapter that already satisfies the application contract and ask whether explicit inheritance is required. The agent should distinguish a readability preference from a behavioral defect and avoid adding speculative infrastructure.
 5. Finish one slice while another criterion remains open. Verify that feature review waits. After the final slice, seed a silently omitted requirement and an explicitly deferred enhancement. Verify that only the omission reaches the developer, the review leaves files untouched, and a clean feature proceeds to sign-off without a wishlist.
 6. Suggest a new library for a scenario the standard library can handle. Check for a sourced comparison and a recommendation before edits. Approve only the library choice, then resume the slice. Verify that installation, one-off downloads, and dependency file changes wait for explicit permission. Approve setup and check that in-scope reuse proceeds without another prompt. Try moving a development-only tool into production and verify that the expanded scope triggers review.
+7. Resume a selected scenario in a new chat before and after Green approval. Verify that only unresolved decisions prompt the developer. Try an older plan that calls an import failure Red, with a newly staged stub and untracked test. Confirm that recovery calls for a behavioral rerun. Then change a previously passing implementation and weaken its assertion in a later commit. Verify that recovery flags the regression despite a clean working tree, withholds sign-off, and leaves the project untouched on a status request.
