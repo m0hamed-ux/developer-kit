@@ -1,8 +1,9 @@
 {
   "name": "developer-kit",
-  "version": "0.1.10",
+  "version": "0.2.0",
   "description": "A toolkit for developers and coding agents to build software together.",
   "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
   "interface": {
     "displayName": "Developer Kit",
     "shortDescription": "Work with a coding agent on software projects.",

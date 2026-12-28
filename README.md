@@ -52,9 +52,37 @@ TDD tests use public interfaces and mocks or fakes for dependencies. Live integr
 
 ## Independent final review
 
-After all approved scenarios, implementation, refactoring, and required checks are complete, `collaborative-tdd` hands off to `review-feature`. The coordinator launches one subagent per specialty. Each receives the same feature evidence and its own instructions for read-only review. The three reviewers stay idle during planning, design discovery, implementation, and slice review.
+After all approved scenarios, implementation, refactoring, and required checks are complete, `collaborative-tdd` hands off to `review-feature`. The coordinator launches one subagent per enabled specialty and performs disabled checks itself. Each receives the same feature evidence and its own instructions for read-only review. The three reviewers stay idle during planning, design discovery, implementation, and slice review.
 
 The coordinator checks the reports against the code, combines duplicate findings, and brings only confirmed blockers to the developer. If a reviewer cannot run, it identifies the missing review before sign-off. The developer decides whether to approve follow-up work or accept a clear feature.
+
+### Switch reviewers on or off
+
+All three reviewers are enabled by default. Ask `$developer-kit:plan-change Disable subagents for this project` or `$developer-kit:plan-change Enable only the design reviewer for Streams`. You can also edit `.codex/developer-kit.toml` in your project.
+
+```toml
+[reviewers]
+enabled = true
+
+[reviewers.requirements]
+enabled = true
+
+[reviewers.design]
+enabled = true
+
+[reviewers.refactoring]
+enabled = false
+```
+
+Set the master switch to `false` for a main-agent-only final review. A feature can override each setting in its plan's YAML header. See [reviewer settings](skills/review-feature/references/reviewer-settings.md) for precedence and the complete plan format.
+
+### Activate the completion hook
+
+The bundled Python hook requires Python 3.11+ and uses only the standard library. On macOS and Linux, make `python3` available. On Windows the launcher can use an existing interpreter through `py`, `uv`, or `python.exe`. No package installation is needed.
+
+Review and trust the Developer Kit hook in Codex **Settings → Hooks** or the CLI's `/hooks` menu after installing or updating. The [PreToolUse hook](hooks/reviewer_gate.py) checks tagged reviewer launches against the project settings, feature header, and acceptance checklist. It leaves unrelated agents alone. It checks recorded state only. The coordinator still verifies the actual evidence. A disabled or untrusted hook, an unavailable runtime, a hook error, or an unrecognized request can leave the skill instructions as the only check.
+
+Run the regression tests with `python -m unittest discover -s tests` using Python 3.11 or newer.
 
 ## Feature documentation
 

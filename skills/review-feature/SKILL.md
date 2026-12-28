@@ -1,6 +1,6 @@
 ---
 name: review-feature
-description: Coordinate three independent subagent reviews of an entire finished feature and report critical blockers before sign-off. Run once at feature completion or on explicit review of a completed feature. Skip planning, design exploration, and individual TDD slices.
+description: Coordinate configurable independent subagent reviews of an entire finished feature and report critical blockers before sign-off. Run once at feature completion or on explicit review of a completed feature. Skip planning, design exploration, and individual TDD slices.
 ---
 
 # Review a finished feature
@@ -13,11 +13,17 @@ Check the whole approved plan, including other scenario groups. Every in-scope s
 
 Run once for the finished feature before sign-off. Reuse a completed review on status, resume, and acceptance replies. Resume only unfinished reviewer work for the same revision. A newly completed revision after material changes or an explicit request to repeat a finished review can start a fresh round.
 
+## Select reviewers
+
+Read [reviewer settings](references/reviewer-settings.md) and resolve project defaults and feature overrides before delegation. If settings or the plan are ambiguous, stop and identify the gap. If completion metadata is missing or inconsistent, return to the owning workflow for reconciliation. Keep this review read-only.
+
+Evaluate each disabled specialty yourself using its linked skill and the same evidence rules. With all reviewers off, perform the full final review locally without spawning anyone. Distinguish local checks from independent reports. Never silently substitute a local check for an enabled reviewer that failed to run.
+
 ## Delegate independent reviews
 
 1. Prepare a neutral handoff with the original request, explicit scope changes and deferrals, feature plan path, relevant decisions and diagrams, delivered revision including working tree changes, and test evidence. Include the basis for full completion. Use paths where possible. Omit your verdict and other reviewers' conclusions.
-2. Spawn three separate subagents, one per row below. Use fresh contexts without the implementation conversation where supported. Run them in parallel when capacity allows, otherwise in sequence. Explicitly instruct each agent to read its own linked `SKILL.md` and follow the [reviewer protocol](references/reviewer-protocol.md). Resolve paths relative to this installed skill and pass the absolute paths to the subagent. Require read-only inspection and a report back to you. No further delegation.
-3. Wait for all three reports before sign-off. If a reviewer cannot run, retry the missing role when possible. If delegation is unavailable, a role remains incomplete, or evidence is missing, disclose the gap and report any verified blockers. Do not claim independent review or request acceptance of a partially reviewed feature.
+2. Spawn one separate subagent for each enabled row below. Begin each message with the exact [dispatch header](references/reviewer-settings.md#reviewer-dispatch) for the role and feature. Use fresh contexts without the implementation conversation where supported. Run them in parallel when capacity allows, otherwise in sequence. Explicitly instruct each agent to read its own linked `SKILL.md` and follow the [reviewer protocol](references/reviewer-protocol.md). Resolve paths relative to this installed skill and pass the absolute paths to the subagent. Require read-only inspection and a report back to you. No further delegation.
+3. Wait for every enabled report and all local checks before sign-off. Retry a missing role only after resolving the cause. Respect hook denials. If delegation is unavailable, a role remains incomplete, or evidence is missing, disclose the gap and report any verified blockers. Do not claim independent review or request acceptance of a partially reviewed feature.
 
 | Subagent | Explicit skill | Assignment |
 | --- | --- | --- |
@@ -29,4 +35,4 @@ Run once for the finished feature before sign-off. Reuse a completed review on s
 
 Verify each claim against the actual artifacts and [required design checks](../collaborative-tdd/references/implementation-standards.md). Resolve disagreements using evidence, without voting. Group repeated findings by root cause. Keep confirmed SOLID violations and conflicts with known requirements blocking even with passing tests. Exclude unsupported claims, preferences, speculative risks, and optional improvements.
 
-For each blocker, name the requirement or contract, triggering example, evidence location, impact, and smallest correction or verification. End with one question about the most consequential decision or missing evidence. Wait for the developer before any follow-up work. Only after all three reviews finish and no blockers remain, use just “No critical findings” and one feature acceptance question. Leave recording the result and acceptance to `collaborative-tdd`.
+For each blocker, name the requirement or contract, triggering example, evidence location, impact, and smallest correction or verification. End with one question about the most consequential decision or missing evidence. Wait for the developer before any follow-up work. Only after all enabled reviews and local checks finish and no blockers remain, use just “No critical findings” and one feature acceptance question. Leave recording the result and acceptance to `collaborative-tdd`.
