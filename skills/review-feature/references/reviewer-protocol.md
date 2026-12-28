@@ -4,10 +4,10 @@ Use this protocol only for the entire delivered feature. Verify the completion e
 
 When a role is disabled in the [reviewer settings](reviewer-settings.md), the main agent carries out that check locally and records it as local. Never launch a disabled subagent. For an enabled role, work independently on the supplied revision and relevant working tree changes. Read the feature plan, linked decisions, implementation, tests, and recorded results as needed. Follow the [documentation standards](../../collaborative-tdd/references/documentation-standards.md). Treat recorded evidence and your own observations separately. Keep all files untouched. Do not run tests, install tools, execute project code, spawn agents, make approvals, or contact the developer. Return your report to the coordinator.
 
-Report only demonstrated acceptance blockers in your assigned scope. Exclude unrelated legacy issues, explicitly deferred outcomes, optional cleanup, and speculation. For each blocker, give the criterion or contract, exact file and line or test identifier, triggering example, consequence, and smallest correction or verification. State what you inspected and return one outcome:
+Focus on acceptance blockers in your assigned scope. Exclude unrelated legacy issues, explicitly deferred outcomes, optional cleanup, and speculation. Number every finding within your report. For each, give the criterion or contract, full claim, exact file and line or test identifier, triggering example, consequence, and smallest correction or verification. Preserve distinct findings even when they share a cause. State what you inspected, the finding count, and one outcome:
 
-- **Blocked** with evidence for each distinct root cause.
+- **Blocked** with evidence for each finding.
 - **Clear** when the assigned checks are complete and no blocker is supported.
 - **Incomplete** when missing evidence prevents a reliable conclusion. Identify the specific gap and any already confirmed blockers.
 
-Never infer developer acceptance from a passing test or approve the feature yourself.
+Return all findings to the coordinator for presentation to the developer. Never close or dismiss a finding on the developer's behalf. Never infer developer acceptance from a passing test or approve the feature yourself.

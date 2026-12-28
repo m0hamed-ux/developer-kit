@@ -1,6 +1,6 @@
 {
   "name": "developer-kit",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "A toolkit for developers and coding agents to build software together.",
   "skills": "./skills/",
   "hooks": "./hooks/codex.json",

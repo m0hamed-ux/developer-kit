@@ -1,6 +1,6 @@
 ---
 name: review-feature
-description: Coordinate configurable independent subagent reviews of an entire finished feature and report critical blockers before sign-off. Run once at feature completion or on explicit review of a completed feature. Skip planning, design exploration, and individual TDD slices.
+description: Coordinate final feature reviews, present every finding and assessment, and wait for developer decisions. Use at full feature completion or to discuss its review findings. Skip planning, design exploration, and individual TDD slices.
 ---
 
 # Review a finished feature
@@ -11,7 +11,7 @@ This is a read-only discussion before final sign-off. Keep all files untouched. 
 
 Check the whole approved plan, including other scenario groups. Every in-scope scenario, implementation step, refactoring task, and required check must be complete. Exclude explicit deferrals and optional checks. If work remains, identify the next unfinished item and return without spawning anyone. If completion is unclear, ask for the missing evidence first. A passing slice, design approval, or refactoring checkpoint never triggers these reviewers.
 
-Run once for the finished feature before sign-off. Reuse a completed review on status, resume, and acceptance replies. Resume only unfinished reviewer work for the same revision. A newly completed revision after material changes or an explicit request to repeat a finished review can start a fresh round.
+Run once for the finished feature before sign-off. When reports already exist, resume their discussion using the same IDs. A new review cannot erase an unanswered finding. Start another round only for a newly completed revision after material changes or an explicit repeat request.
 
 ## Select reviewers
 
@@ -23,7 +23,7 @@ Evaluate each disabled specialty yourself using its linked skill and the same ev
 
 1. Prepare a neutral handoff with the original request, explicit scope changes and deferrals, feature plan path, relevant decisions and diagrams, delivered revision including working tree changes, and test evidence. Include the basis for full completion. Use paths where possible. Omit your verdict and other reviewers' conclusions.
 2. Spawn one separate subagent for each enabled row below. Begin each message with the exact [dispatch header](references/reviewer-settings.md#reviewer-dispatch) for the role and feature. Use fresh contexts without the implementation conversation where supported. Run them in parallel when capacity allows, otherwise in sequence. Explicitly instruct each agent to read its own linked `SKILL.md` and follow the [reviewer protocol](references/reviewer-protocol.md). Resolve paths relative to this installed skill and pass the absolute paths to the subagent. Require read-only inspection and a report back to you. No further delegation.
-3. Wait for every enabled report and all local checks before sign-off. Retry a missing role only after resolving the cause. Respect hook denials. If delegation is unavailable, a role remains incomplete, or evidence is missing, disclose the gap and report any verified blockers. Do not claim independent review or request acceptance of a partially reviewed feature.
+3. Collect each enabled report and all local checks. Respect hook denials. If a role is missing or incomplete, disclose the gap and present every finding already received. Wait for the developer before follow-up checks. Never request acceptance of a partially reviewed feature.
 
 | Subagent | Explicit skill | Assignment |
 | --- | --- | --- |
@@ -31,8 +31,17 @@ Evaluate each disabled specialty yourself using its linked skill and the same ev
 | Design reviewer | [`$developer-kit:design-reviewer`](../design-reviewer/SKILL.md) | Trace actual boundaries, contracts, decisions, and known future changes. |
 | Refactoring checker | [`$developer-kit:refactoring-checker`](../refactoring-checker/SKILL.md) | Inspect the implementation and tests for SOLID and consequential clean-code defects. |
 
-## Return one decision
+## Present every finding to the developer
 
-Verify each claim against the actual artifacts and [required design checks](../collaborative-tdd/references/implementation-standards.md). Resolve disagreements using evidence, without voting. Group repeated findings by root cause. Keep confirmed SOLID violations and conflicts with known requirements blocking even with passing tests. Exclude unsupported claims, preferences, speculative risks, and optional improvements.
+1. List each specialty, whether delegated or local, its review status, and its finding count. Include missing reports and evidence gaps. Reviewers focus on critical issues. Once a finding is raised, show it even if it appears unsupported, out of scope, duplicated, or minor.
+2. Give **every** reported finding a stable ID such as `F1`. Preserve its reviewer and original ID, affected criterion or contract, full claim, triggering example, file and line or test reference, impact, and proposed correction or verification. Mark missing details explicitly. Attribute your own findings separately. Cross-reference related IDs without merging or dropping any. Reconcile the displayed IDs with the per-reviewer counts before replying.
+3. Assess each item against the artifacts and [required design checks](../collaborative-tdd/references/implementation-standards.md). Keep the reviewer's evidence separate from your assessment. Use **Confirmed** with supporting evidence, **Recommend dismissal** with specific counterevidence, or **Unresolved** with what is missing. Show conflicting accounts. Label the human decision **Pending** for every new ID. Only the developer can dismiss a finding.
+4. Deliver the full findings in the reply, including proposed dismissals. Even if you disagree with every finding, end with a question asking the developer how to handle the IDs. Stop there. Use “No critical findings” and one acceptance question only when all checks finished with zero findings.
 
-For each blocker, name the requirement or contract, triggering example, evidence location, impact, and smallest correction or verification. End with one question about the most consequential decision or missing evidence. Wait for the developer before any follow-up work. Only after all enabled reviews and local checks finish and no blockers remain, use just “No critical findings” and one feature acceptance question. Leave recording the result and acceptance to `collaborative-tdd`.
+## Wait for human decisions
+
+Keep the discussion read-only. Before the developer responds, do not change files or status, run tests, start fixes, retry reviews, defer, dismiss, or close findings. Never infer consent from silence, a general acknowledgment, agreement that a defect exists, or a request for sign-off.
+
+Discuss the evidence and keep the developer's decision separate from your recommendation. Accept explicit decisions by ID or clearly identified group. Leave unanswered or ambiguous items pending. Hand off only authorized actions to the owning skill. Existing scope, design, Red, and Green approvals still apply. If a proposed dismissal conflicts with a demonstrated SOLID violation or known requirement, explain the conflict and keep it blocking until resolved.
+
+Ask for feature acceptance separately only once all reports are complete, every finding has a human decision, and all required corrections and checks are verified. Preserve all findings and decisions in the TDD handoff, including dismissed ones.

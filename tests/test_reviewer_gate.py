@@ -88,6 +88,7 @@ class ReviewerGateTest(unittest.TestCase):
                 self.write(PLAN.replace(field + ": true", field + ": false"))
                 self.assertIn(field, self.check() or "")
         for old, new in (("final-review", "implementation"), ("status: pending", "status: complete"),
+                         ("status: pending", "status: discussion"), ("status: pending", "status: blocked"),
                          ("[x] **AC2", "[ ] **AC2"), ("[x] Event 8", "[ ] Event 8"),
                          ("## Acceptance criteria", "## Nothing"), ("[x] Event 8", "Event 8"),
                          ("**AC2", "**AC1"), ("[x] Event 8", "[?] Event 8")):
