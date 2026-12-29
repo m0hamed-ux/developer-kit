@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Developer Kit</title>
+  <g transform="translate(-44 -39) scale(1.15)">
+    <path fill="#101F34" fill-rule="evenodd" d="M66 144H140C208 144 248 186 248 256S208 368 140 368H66ZM128 201V311H140C171 311 185 291 185 256S171 201 140 201Z"/>
+    <path fill="#00775E" d="M246 144H320V223L381 144H456L367 251L457 368H380L320 286V368H246C294 310 294 202 246 144Z"/>
+  </g>
+</svg>

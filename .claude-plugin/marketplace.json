@@ -1,12 +1,24 @@
 {
   "name": "developer-kit-dev",
-  "description": "Developer Kit for Claude Code",
-  "owner": { "name": "m0hamed-ux" },
+  "description": "Developer Kit for Claude Code brings test-driven pair programming, design discovery, and feature reviews into your project.",
+  "owner": {
+    "name": "m0hamed-ux",
+    "url": "https://github.com/m0hamed-ux"
+  },
   "plugins": [
     {
       "name": "developer-kit",
       "source": "./",
-      "description": "Collaborative test-driven development, design discovery, and independent feature reviews."
+      "description": "Turn feature requests into acceptance tests, work through Red–Green–Refactor with Claude, and review the results before sign-off.",
+      "category": "Developer Tools",
+      "tags": [
+        "tdd",
+        "pair-programming",
+        "acceptance-testing",
+        "design-discovery",
+        "code-review",
+        "refactoring"
+      ]
     }
   ]
 }

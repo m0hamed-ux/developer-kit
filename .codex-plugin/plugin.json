@@ -1,12 +1,55 @@
 {
   "name": "developer-kit",
-  "version": "0.3.0",
-  "description": "A toolkit for developers and coding agents to build software together.",
+  "version": "0.3.1",
+  "description": "Practice test-driven development (TDD) with Codex. Plan acceptance tests, review design decisions with diagrams, and check the finished feature against your requirements.",
+  "author": {
+    "name": "m0hamed-ux",
+    "url": "https://github.com/m0hamed-ux"
+  },
+  "homepage": "https://github.com/m0hamed-ux/developer-kit#readme",
+  "repository": "https://github.com/m0hamed-ux/developer-kit",
+  "keywords": [
+    "tdd",
+    "test-driven-development",
+    "pair-programming",
+    "acceptance-testing",
+    "design-discovery",
+    "code-review",
+    "refactoring",
+    "solid"
+  ],
   "skills": "./skills/",
   "hooks": "./hooks/codex.json",
   "interface": {
     "displayName": "Developer Kit",
-    "shortDescription": "Work with a coding agent on software projects.",
-    "category": "Productivity"
+    "shortDescription": "Test-driven pair programming",
+    "longDescription": "Turn a feature request into numbered acceptance criteria and test scenarios. Codex challenges assumptions, checks edge cases, and shows a class or sequence diagram when a new design decision needs your approval.\n\nWork one test at a time. In Strict mode, see the failing assertion and approve the smallest fix. In Collaborative mode, choose a group of scenarios. In Autonomous mode, let Codex follow the approved plan in order. You still decide on scope, design, dependencies, and final acceptance.\n\nResume from the feature plan in docs/ or review a finished feature for missing requirements, design conflicts, and SOLID violations. The reviewer hook and mode resolver use Python 3.11 or newer.",
+    "developerName": "m0hamed-ux",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Plan acceptance tests",
+      "Run test-driven development cycles",
+      "Diagram design decisions",
+      "Resume work from a feature plan",
+      "Review completed features"
+    ],
+    "websiteURL": "https://github.com/m0hamed-ux/developer-kit",
+    "supportURL": "https://github.com/m0hamed-ux/developer-kit/issues",
+    "defaultPrompt": [
+      "Help me plan a feature. Challenge my assumptions and write acceptance scenarios before we start coding.",
+      "Resume my feature from its plan and show me the next test or decision that needs my attention.",
+      "Review my finished feature against the approved requirements, design decisions, and test evidence."
+    ],
+    "brandColor": "#00775E",
+    "brandColorDark": "#47EDBE",
+    "composerIcon": "./assets/icon.svg",
+    "composerIconDark": "./assets/icon-dark.svg",
+    "logo": "./assets/logo.svg",
+    "logoDark": "./assets/logo-dark.svg",
+    "screenshots": [
+      "./assets/screenshots/plan.png",
+      "./assets/screenshots/red.png",
+      "./assets/screenshots/modes.png"
+    ]
   }
 }

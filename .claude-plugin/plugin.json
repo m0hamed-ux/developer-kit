@@ -1,6 +1,25 @@
 {
   "name": "developer-kit",
-  "version": "0.3.0",
-  "author": { "name": "m0hamed-ux" },
-  "description": "Collaborative test-driven development, design discovery, and independent feature reviews."
+  "displayName": "Developer Kit",
+  "version": "0.3.1",
+  "description": "Pair with Claude on test-driven development (TDD). Plan acceptance tests, review design diagrams, and choose when Claude pauses for approval. Check finished features for missing requirements, design conflicts, and SOLID violations.",
+  "author": {
+    "name": "m0hamed-ux",
+    "url": "https://github.com/m0hamed-ux"
+  },
+  "homepage": "https://github.com/m0hamed-ux/developer-kit#readme",
+  "repository": "https://github.com/m0hamed-ux/developer-kit",
+  "keywords": [
+    "tdd",
+    "test-driven-development",
+    "pair-programming",
+    "acceptance-testing",
+    "design-discovery",
+    "code-review",
+    "refactoring",
+    "solid"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://github.com/m0hamed-ux/developer-kit#your-first-feature",
+  "supportUrl": "https://github.com/m0hamed-ux/developer-kit/issues"
 }
